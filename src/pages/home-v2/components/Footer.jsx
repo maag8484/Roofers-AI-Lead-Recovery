@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Logo } from "@/components/Logo";
+import { HOME_UPDATED } from "@/config/search";
 
 /**
  * Page-local footer — multi-column sitemap on the void canvas. The shared
@@ -17,6 +18,8 @@ const COLS = [
       { text: "Missed Revenue Calculator", href: "/how-much-are-missed-calls-costing-your-roofing-company/" },
       { text: "Pricing", href: "#pricing" },
       { text: "FAQ", href: "#faq" },
+      { text: "For roofing marketing agencies", href: "/partners/roofing-marketing-agencies/" },
+      { text: "Founding roofing companies", href: "/founding-roofing-companies/" },
     ],
   },
   {
@@ -90,6 +93,7 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col gap-3 border-t border-[var(--line)] py-7">
+          <p className="text-[13.5px] text-[var(--text-faint)]">Updated: <time dateTime={HOME_UPDATED}>{HOME_UPDATED}</time></p>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-[13.5px] text-[var(--text-faint)]">
               © {new Date().getFullYear()} Roof AI Lead Recovery. All rights reserved.

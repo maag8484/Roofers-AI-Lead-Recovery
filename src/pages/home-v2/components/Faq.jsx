@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { Reveal, SectionLabel, SplitText, CtaButton } from "./primitives";
 import { FAQS } from "../content";
@@ -62,6 +62,7 @@ export function Faq() {
                       type="button"
                       onClick={() => setOpen(isOpen ? null : i)}
                       aria-expanded={isOpen}
+                      aria-controls={`roof-ai-faq-answer-${i + 1}`}
                       className="flex w-full items-center justify-between gap-5 px-6 py-5 text-left sm:px-7"
                     >
                       <span className="flex items-center gap-4">
@@ -96,21 +97,19 @@ export function Faq() {
                       </motion.span>
                     </button>
 
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={reduce ? false : { height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={reduce ? undefined : { height: 0, opacity: 0 }}
-                          transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
-                          className="overflow-hidden"
-                        >
-                          <p className="px-6 pb-6 pl-[3.6rem] text-[15.5px] leading-[1.75] text-[var(--text-dim)] sm:px-7 sm:pl-[4.1rem]">
-                            {f.a}
-                          </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                    {/* Keep every answer in served HTML as well as JSON-LD. */}
+                    <motion.div
+                      id={`roof-ai-faq-answer-${i + 1}`}
+                      aria-hidden={!isOpen}
+                      initial={false}
+                      animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
+                      transition={{ duration: reduce ? 0 : 0.36, ease: [0.16, 1, 0.3, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <p className="px-6 pb-6 pl-[3.6rem] text-[15.5px] leading-[1.75] text-[var(--text-dim)] sm:px-7 sm:pl-[4.1rem]">
+                        {f.a}
+                      </p>
+                    </motion.div>
                   </div>
                 </motion.div>
               );

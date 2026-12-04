@@ -206,6 +206,9 @@ export function PhoneShowcase() {
           )}
         </div>
       </motion.div>
+      <p className="relative mt-4 text-center text-xs leading-5 text-[var(--text-dim)]">
+        Illustrative example — not a real customer conversation
+      </p>
     </div>
   );
 }

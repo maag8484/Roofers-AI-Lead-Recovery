@@ -1,7 +1,8 @@
 export const SITE_URL = "https://www.roofaileadrecovery.com";
 export const HOME_TITLE = "Missed Call Recovery for Roofers | Roof AI Lead Recovery";
+export const HOME_UPDATED = "2026-12-04";
 export const HOME_DESCRIPTION =
-  "Recover missed and after-hours roofing calls with configured AI follow-up, qualification and callback or booking workflows. Keep your business number. Free missed-call audit and 14-day pilot.";
+  "Missed-call recovery for roofing companies: overflow and after-hours calls answered, qualified, and handed off with a clear next step. Free audit, free 14-day trial up to 40 recovered calls, $199/mo founding (first 10, locked 12 months) / $299 standard. No setup fee, no contract.";
 
 export const SEARCH_GUIDES = [
   {
@@ -27,6 +28,24 @@ export const SEARCH_GUIDES = [
 ];
 
 export function homeStructuredData(faqs) {
+  const offerDescription = "Free missed-call audit; free 14-day trial (up to 40 recovered calls). A card authorization reserves the pilot and nothing is due at reservation; unless you cancel before the 14 full days elapse, monthly billing begins at the rate you authorized. The 14 days begin after setup and a successful live test. A trial-end report is built from the trial's real recovered calls. $199/month founding rate for the first 10 customers, locked for 12 months; $299/month standard thereafter. Paid plan includes 75 recovered calls per billing month; optional packs 20 calls/$50, 50 calls/$100, current period only, never auto-purchased. No setup fee, no contract, cancel anytime.";
+  const monthlyOffer = (price, name) => ({
+    "@type": "Offer",
+    name,
+    price,
+    priceCurrency: "USD",
+    url: `${SITE_URL}/signup`,
+    description: `Free 14-day pilot, up to 40 recovered calls. ${offerDescription}`,
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price,
+      priceCurrency: "USD",
+      unitText: "month",
+      billingDuration: "P1M",
+    },
+  });
+  const foundingOffer = monthlyOffer("199", "Founding rate — first 10 customers, locked for 12 months");
+  const standardOffer = monthlyOffer("299", "Standard monthly rate");
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -45,6 +64,28 @@ export function homeStructuredData(faqs) {
         url: `${SITE_URL}/`,
         publisher: { "@id": `${SITE_URL}/#organization` },
         inLanguage: "en-US",
+        dateModified: HOME_UPDATED,
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${SITE_URL}/#webpage`,
+        url: `${SITE_URL}/`,
+        name: HOME_TITLE,
+        description: HOME_DESCRIPTION,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        mainEntity: { "@id": `${SITE_URL}/#service` },
+        dateModified: HOME_UPDATED,
+      },
+      {
+        "@type": "Service",
+        "@id": `${SITE_URL}/#service`,
+        name: "Roof AI Lead Recovery",
+        serviceType: "Voice AI overflow and after-hours call recovery for roofing companies",
+        url: `${SITE_URL}/`,
+        provider: { "@id": `${SITE_URL}/#organization` },
+        mainEntityOfPage: { "@id": `${SITE_URL}/#webpage` },
+        description: "Roof AI Lead Recovery is a voice AI service through Smith.ai for roofing companies. Your team answers first; you forward one line for overflow and after-hours calls the team cannot get to. The bot is tailored to your company, qualifies the caller with your approved questions, and after each call sends a confirmation email and/or puts the appointment on your calendar. Text-back is available only if you want it.",
+        offers: [foundingOffer, standardOffer],
       },
       {
         "@type": "SoftwareApplication",
@@ -55,6 +96,7 @@ export function homeStructuredData(faqs) {
         operatingSystem: "Web",
         publisher: { "@id": `${SITE_URL}/#organization` },
         description: HOME_DESCRIPTION,
+        dateModified: HOME_UPDATED,
         featureList: [
           "Configured missed-call and after-hours workflows",
           "Roofing-specific qualification",
@@ -62,24 +104,12 @@ export function homeStructuredData(faqs) {
           "Lead tracking dashboard",
           "Keep your existing business number",
         ],
-        offers: {
-          "@type": "Offer",
-          price: "199",
-          priceCurrency: "USD",
-          url: `${SITE_URL}/signup`,
-          description: "Free 14-day pilot, up to 40 recovered calls. Optional $199/month founding rate locked 12 months for first 10 customers; standard $299/month.",
-          priceSpecification: {
-            "@type": "UnitPriceSpecification",
-            price: "199",
-            priceCurrency: "USD",
-            unitText: "month",
-            billingDuration: "P1M",
-          },
-        },
+        offers: foundingOffer,
       },
       {
         "@type": "FAQPage",
         "@id": `${SITE_URL}/#faq`,
+        dateModified: HOME_UPDATED,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         mainEntity: faqs.map(({ q, a }) => ({
           "@type": "Question",

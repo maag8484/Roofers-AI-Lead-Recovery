@@ -67,6 +67,10 @@ export function TheMath() {
           ))}
         </div>
 
+        <p className="mt-8 max-w-2xl text-[16.5px] leading-[1.75] text-[var(--text-dim)]">
+          Compare <a className="underline underline-offset-4" href="/resources/cost-per-roofing-lead-vs-booked-estimate/">cost per roofing lead vs booked estimate</a> to price each stage using your own spend and confirmed outcomes.
+        </p>
+
         <Reveal>
           <div className="mt-12 flex flex-col items-start justify-between gap-6 border-t border-[var(--line)] pt-10 md:flex-row md:items-center">
             <p className="max-w-2xl text-[16.5px] leading-[1.75] text-[var(--text-dim)]">

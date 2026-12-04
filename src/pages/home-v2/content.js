@@ -119,14 +119,14 @@ export const COMPARISON_ROWS = [
 ];
 
 export const FAQS = [
-{"q": "How does the free pilot work?", "a": "After free onboarding, a separate launch call and a successful live test, your missed and after-hours calls are answered and qualified on your real business line for 14 days, up to 40 recovered calls. You see every recovered lead in your dashboard, and at the end you receive a report of exactly what the pilot caught. Apply first. A separate card authorization is required to reserve a new founding pilot. Nothing is due at reservation. The 14 days begin after setup and a successful live test. Unless you cancel before those 14 full days elapse, monthly billing begins at the rate you authorized. Earlier agreements keep their terms."},
+{"q": "How does the free pilot work?", "a": "Free missed-call audit; free 14-day trial (up to 40 recovered calls). A card authorization reserves the pilot and nothing is due at reservation; unless you cancel before the 14 full days elapse, monthly billing begins at the rate you authorized. The 14 days begin after setup and a successful live test. A trial-end report is built from the trial's real recovered calls. Earlier agreements keep their terms."},
   {
     q: "How does Roof AI Lead Recovery work?",
     a: "After your team approves the routing and conversation rules, Roof AI can handle eligible unanswered or after-hours inquiries, collect the roofing details you require and create an approved callback or booking next step. Exact channels and destinations are verified during setup.",
   },
   {
     q: "How much does it cost?",
-    a: "Applying for the free audit does not authorize payment. After a separately authorized reservation, the first 10 eligible founders pay $199/month for 12 paid months, then $299/month plus applicable tax. The paid plan covers 75 calls per billing month.",
+    a: "Applying for the free audit does not authorize payment. The $199/month founding rate is for the first 10 customers, locked for 12 months; $299/month standard thereafter, plus applicable tax. The paid plan includes 75 recovered calls per billing month. Optional packs add 20 calls/$50 or 50 calls/$100 for the current period only and are never auto-purchased. No setup fee, no contract, cancel anytime.",
   },
   {
     q: "Is every missed call a lost roofing job?",

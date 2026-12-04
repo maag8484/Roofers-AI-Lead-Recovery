@@ -12,6 +12,15 @@ export function RecoveryGuides() {
           Start with your current phone process. These guides explain what to compare,
           what to configure and how to measure a real next step for the homeowner.
         </p>
+        <p className="mt-4 max-w-2xl text-[15px] leading-7 text-[var(--text-dim)]">
+          Review <a className="underline underline-offset-4" href="/what-happens-when-a-roofer-misses-a-homeowners-call/">what happens when a roofer misses a homeowner's call</a> to see where a useful next step can break down.
+        </p>
+        <p className="mt-4 max-w-2xl text-[15px] leading-7 text-[var(--text-dim)]">
+          Define <a className="underline underline-offset-4" href="/resources/roofing-lead-response-time/">roofing lead response time</a> using two-way contact and a clear handoff in your own call log.
+        </p>
+        <p className="mt-4 max-w-2xl text-[15px] leading-7 text-[var(--text-dim)]">
+          Build a <a className="underline underline-offset-4" href="/resources/roofing-call-overflow-plan/">call overflow plan</a> for busy lines and storm-related surges.
+        </p>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {SEARCH_GUIDES.map((guide) => (
             <a key={guide.href} href={guide.href} className="rounded-2xl border border-[var(--line-2)] bg-[var(--glass)] p-6 transition-colors hover:border-[var(--brand-600)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--acid)]">
