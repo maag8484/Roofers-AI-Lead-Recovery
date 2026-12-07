@@ -1,6 +1,6 @@
 export const SITE_URL = "https://www.roofaileadrecovery.com";
 export const HOME_TITLE = "Missed Call Recovery for Roofers | Roof AI Lead Recovery";
-export const HOME_UPDATED = "2026-12-04";
+export const HOME_UPDATED = "2026-12-07";
 export const HOME_DESCRIPTION =
   "Missed-call recovery for roofing companies: overflow and after-hours calls answered, qualified, and handed off with a clear next step. Free audit, free 14-day trial up to 40 recovered calls, $199/mo founding (first 10, locked 12 months) / $299 standard. No setup fee, no contract.";
 

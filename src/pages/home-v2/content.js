@@ -160,4 +160,8 @@ export const FAQS = [
     q: "Can I cancel anytime?",
     a: "Yes. Cancel before 14 full days have elapsed from activation to avoid the first charge. Earlier agreements retain their cancellation terms.",
   },
+  {
+    q: "What is a missed call recovery service for roofers?",
+    a: "A service that answers the calls a roofing company's team cannot get to — overflow while the office is open, evenings, overnight/weekends, and holidays or storm surges — qualifies the caller with the company's approved questions, and hands the team a clear next step (a callback or an approved estimate request). Roof AI Lead Recovery does this as a voice AI service through Smith.ai: staff answer first, one line is forwarded for the calls they miss, and after each call the team gets a confirmation email and/or a calendar booking. It is not a live answering service and not text-back only.",
+  },
 ];

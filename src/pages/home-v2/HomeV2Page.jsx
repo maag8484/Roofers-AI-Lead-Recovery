@@ -4,6 +4,7 @@ import { Nav } from "./components/Nav";
 import { Hero } from "./components/Hero";
 import { Problem } from "./components/Problem";
 import { HowItWorks } from "./components/HowItWorks";
+import { CoverageModels } from "./components/CoverageModels";
 import { WhoItsFor } from "./components/WhoItsFor";
 import { DashboardPreview } from "./components/DashboardPreview";
 import { Pricing } from "./components/Pricing";
@@ -57,6 +58,7 @@ export default function HomeV2Page() {
         <Hero />
         <Problem />
         <HowItWorks />
+        <CoverageModels />
         <WhoItsFor />
         <DashboardPreview />
         <Pricing />

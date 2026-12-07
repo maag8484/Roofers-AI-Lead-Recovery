@@ -9,6 +9,7 @@ import { Check } from "lucide-react";
 import { CtaButton } from "./primitives";
 import { PhoneShowcase } from "./PhoneShowcase";
 import { TRUST_BUILDERS } from "../content";
+import { HOME_UPDATED } from "@/config/search";
 
 /**
  * Hero — aurora over a receding perspective floor.
@@ -105,6 +106,8 @@ export function Hero() {
                 </span>
               </motion.div>
 
+              <p className="mt-3 text-[13.5px] text-[var(--text-dim)]">Updated: <time dateTime={HOME_UPDATED}>{HOME_UPDATED}</time></p>
+
               <h1 className="hv2-display hv2-hero-title hv2-hero-gap text-[var(--text)]">The call you miss is the job that goes to whoever answers.</h1>
 
               <motion.p
@@ -113,6 +116,10 @@ export function Hero() {
               >
                 A homeowner with a leaking roof doesn't leave a voicemail and wait. They call the next roofer on the list. Roof AI Lead Recovery answers the calls your team can't get to — missed calls and after-hours calls — qualifies the caller, and hands your team a clear next step, so the leads you already paid for stop slipping away.
               </motion.p>
+
+              <p id="missed-call-recovery-definition" className="hv2-hero-gap max-w-xl text-sm leading-7 text-[var(--text-dim)]">
+                A missed call recovery service for roofers answers the calls your team cannot get to — when every line is busy, when the office is closed, or when a storm surge floods the phones — qualifies the caller with your approved questions, and hands your team a clear next step: a callback or an approved estimate request. Roof AI Lead Recovery is a voice AI service through Smith.ai: your staff answer first, you forward one line, and the bot — tailored to your company — does the recovery work. It is not a live answering service that answers every call, and it is not a text-back-only service: the call itself is answered, in voice, and the record lands with an owner.
+              </p>
 
               <p className="hv2-hero-gap max-w-xl text-sm leading-7 text-[var(--text-dim)]">
                 Roof AI Lead Recovery is a voice AI service through Smith.ai for roofing companies. Your team answers first; you forward one line for overflow and after-hours calls the team cannot get to. The bot is tailored to your company, qualifies the caller with your approved questions, and after each call sends a confirmation email and/or puts the appointment on your calendar. Text-back is available only if you want it.
