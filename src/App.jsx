@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { ProtectedRoute, PublicOnlyRoute, AdminRoute } from "@/components/ProtectedRoute";
 
@@ -32,6 +32,15 @@ const AdminNotificationsPage = lazy(() => import("@/pages/admin/NotificationsPag
 const AdminBillingPage = lazy(() => import("@/pages/admin/BillingPage"));
 const AdminSettingsPage = lazy(() => import("@/pages/admin/SettingsPage"));
 
+// Legacy CTA links can navigate through React without a server request.
+// Use a full navigation so these aliases also reach the static resource pages.
+function MarketingRedirect({ to }) {
+  useEffect(() => {
+    window.location.replace(to);
+  }, [to]);
+  return <main className="mx-auto max-w-3xl p-8"><p>Opening the requested page. <a className="underline" href={to}>Continue</a>.</p></main>;
+}
+
 function RouteBoundary({ children }) {
   const { pathname } = useLocation();
   // The homepage is eagerly imported and pre-rendered. Keeping it outside a
@@ -53,6 +62,8 @@ export default function App() {
         {/* Public marketing + legal. HomeV2Page is the live landing page; the
           previous one stays reachable at /home-v1 for comparison/rollback. */}
       <Route path="/" element={<HomeV2Page />} />
+      <Route path="/audit" element={<MarketingRedirect to="/resources/roofing-missed-call-scorecard/#call-review" />} />
+      <Route path="/demo" element={<MarketingRedirect to="/roofing-missed-call-demo/" />} />
       <Route path="/home-v1" element={<LandingPage />} />
       <Route path="/privacy" element={<PrivacyPage />} />
       <Route path="/terms" element={<TermsPage />} />

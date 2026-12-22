@@ -1,6 +1,20 @@
 {
   "routes": [
     {
+      "src": "/audit/?",
+      "status": 308,
+      "headers": {
+        "Location": "/resources/roofing-missed-call-scorecard/#call-review"
+      }
+    },
+    {
+      "src": "/demo/?",
+      "status": 308,
+      "headers": {
+        "Location": "/roofing-missed-call-demo/"
+      }
+    },
+    {
       "handle": "filesystem"
     },
     {
@@ -52,10 +66,22 @@
     {
       "source": "/sitemap.xml",
       "headers": [
-        { "key": "Content-Type", "value": "application/xml" },
-        { "key": "Cache-Control", "value": "no-store, max-age=0, must-revalidate" },
-        { "key": "CDN-Cache-Control", "value": "no-store" },
-        { "key": "Vercel-CDN-Cache-Control", "value": "no-store" }
+        {
+          "key": "Content-Type",
+          "value": "application/xml"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0, must-revalidate"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Vercel-CDN-Cache-Control",
+          "value": "no-store"
+        }
       ]
     },
     {
