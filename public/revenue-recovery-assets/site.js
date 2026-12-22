@@ -7,14 +7,8 @@
   const measurementId = "G-8PV83SZ3X0";
   const attributionKeys = ["ref", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid"];
   const query = new URLSearchParams(window.location.search);
-  // Most recent explicit partner link wins; retain it across the audit/signup journey.
-  let partnerRef = query.get("ref");
-  const validPartnerRef = (value) => typeof value === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(value);
-  try {
-    if (validPartnerRef(partnerRef)) localStorage.setItem("roof_ai_partner_ref", partnerRef);
-    else partnerRef = localStorage.getItem("roof_ai_partner_ref");
-  } catch { /* Current URL still works without storage. */ }
-  if (!validPartnerRef(partnerRef)) partnerRef = null;
+  // The shared tracker is loaded on every served HTML landing page.
+  const partnerRef = window.RoofAIPartnerRef?.referralCode() || null;
   const isInternalTest = query.get("utm_source") === "qa_internal" || query.get("qa") === "1";
   if (isInternalTest) { try { sessionStorage.setItem("roof_ai_qa", "1"); } catch {} }
   const productionAnalytics = ["www.roofaileadrecovery.com", "roofaileadrecovery.com"].includes(window.location.hostname)

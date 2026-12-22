@@ -1,3 +1,5 @@
+import {buildSync} from 'esbuild';
+const referralBundle=buildSync({entryPoints:['src/lib/partnerReferral.js'],bundle:true,format:'iife',globalName:'RoofAIPartnerRef',write:false}).outputFiles[0].text;
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -16,6 +18,7 @@ function createPage(fetchImpl, options = {}) {
   if (options.firstTouch) dom.window.localStorage.setItem("roof_ai_first_touch", JSON.stringify(options.firstTouch));
   if (options.partnerRef) dom.window.localStorage.setItem("roof_ai_partner_ref", options.partnerRef);
   dom.window.fetch = fetchImpl;
+  dom.window.eval(referralBundle);
   dom.window.eval(siteScript);
   return dom;
 }
@@ -235,7 +238,7 @@ test('audit intent and calculator start are forwarded without form details', () 
 test("partner landing survives a separate audit page and reaches the submission record", async () => {
  const landing = createPage(async()=>accepted(), {url:"https://www.roofaileadrecovery.com/partners/?ref=PARTNER_DEMO&qa=1"});
  const ref = landing.window.localStorage.getItem("roof_ai_partner_ref");
- assert.equal(ref, "PARTNER_DEMO"); landing.window.close();
+ assert.equal(JSON.parse(ref).code, "PARTNER_DEMO"); landing.window.close();
  let payload;
  const audit = createPage(async(_url,options)=>{payload=JSON.parse(options.body);return accepted();}, {url:"https://www.roofaileadrecovery.com/resources/roofing-missed-call-scorecard/?qa=1", partnerRef:ref});
  const form=openAndFillAudit(audit.window);

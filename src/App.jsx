@@ -29,6 +29,7 @@ const AdminScrapedLeadsPage = lazy(() => import("@/pages/admin/ScrapedLeadsPage"
 const AdminAuditPage = lazy(() => import("@/pages/admin/AuditPage"));
 const AdminAuditRequestsPage = lazy(() => import("@/pages/admin/AuditRequestsPage"));
 const AdminNotificationsPage = lazy(() => import("@/pages/admin/NotificationsPage"));
+const AdminPartnerStatementsPage = lazy(() => import("@/pages/admin/PartnerStatementsPage"));
 const AdminBillingPage = lazy(() => import("@/pages/admin/BillingPage"));
 const AdminSettingsPage = lazy(() => import("@/pages/admin/SettingsPage"));
 
@@ -161,6 +162,7 @@ export default function App() {
         <Route path="audit-requests" element={<AdminAuditRequestsPage />} />
         <Route path="notifications" element={<AdminNotificationsPage />} />
         <Route path="billing" element={<AdminBillingPage />} />
+        <Route path="partner-statements" element={<AdminPartnerStatementsPage />} />
         <Route path="settings" element={<AdminSettingsPage />} />
         <Route path="legacy" element={<AdminDashboardPage />} />
         </Route>

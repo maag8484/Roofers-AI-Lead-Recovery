@@ -1,3 +1,4 @@
+import {serverPartnerRef} from './partner-attribution.mjs';
 import {founderContext, ownedSetup} from './founding-card-setup.mjs';
 import {authorizedOffer, supportedTerms, quoteFromRow, catalog, validBasePrice, MONTHLY_PRICE} from './pilot-pricing.mjs';
 
@@ -88,7 +89,7 @@ export function createFounderBillingHandler({db, stripe, env, live, now = Date.n
       if (claim[0].canceled_at || claim[0].stripe_subscription_id || !claim[0].claimed_at) return reply(409, {error:'reconciliation_required'});
       const sub = await stripe.subscriptions.create({customer:ctx.customer,items:[{price}],collection_method:'charge_automatically',default_payment_method:pm.id,
         ...(discounts ? {discounts} : {}),automatic_tax:{enabled:true},off_session:true,payment_behavior:'error_if_incomplete',
-        metadata:{supabase_user_id:ctx.userId,pilot_terms_version:offer.terms,rate_plan:offer.plan,reservation:id}},
+        metadata:{...serverPartnerRef(user),supabase_user_id:ctx.userId,pilot_terms_version:offer.terms,rate_plan:offer.plan,reservation:id}},
         {idempotencyKey:`roof-founder-first-paid:${id}`});
       if (!sub?.id || sub.customer !== ctx.customer || sub.livemode !== live) throw Error('Unverified subscription response');
       const saved = await db.from('roof_founder_activations').update({stripe_subscription_id:sub.id}).eq('reservation_id',id).select('reservation_id').single();

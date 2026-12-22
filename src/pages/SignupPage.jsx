@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { FoundingDisclosure } from "@/components/onboarding/FoundingDisclosure";
-import { referralCode } from "@/lib/pilot";
+import { signupReferralMetadata } from "@/lib/partnerReferral";
 import { cardSetup } from '@/lib/cardSetup';
 import { Spinner } from "@/components/ui/spinner";
 
@@ -48,7 +48,7 @@ export default function SignupPage() {
     // etc. The onboarding form still writes the company row after payment.
     const { data: result, error } = await signUp(values.email, values.password, {
       full_name: values.full_name.trim(),
-      founding_application: 'founding-v4-request', partner_ref: referralCode(),
+      founding_application: 'founding-v4-request', ...signupReferralMetadata(),
     });
     setSubmitting(false);
 

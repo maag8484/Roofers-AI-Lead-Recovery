@@ -1,6 +1,7 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile, readdir } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
+import { build } from "esbuild";
 import { JSDOM } from "jsdom";
 import { createServer } from "vite";
 import { SITE_URL, HOME_TITLE, HOME_DESCRIPTION, SEARCH_GUIDES, homeStructuredData } from "../src/config/search.js";
@@ -192,6 +193,19 @@ async function main() {
     await writeFile(page, prepareResourceHtml(await readFile(page, "utf8"), url, templates));
     count++;
   }
+  await build({entryPoints:[path.join(root,'src/lib/partnerReferral.js')],bundle:true,format:'iife',globalName:'RoofAIPartnerRef',minify:true,outfile:path.join(directory,'partner-referral.js')});
+  // Includes app shells, /recover.html and every static page, not only the sitemap.
+  async function trackLandingPages(folder) {
+    for (const entry of await readdir(folder,{withFileTypes:true})) {
+      const file=path.join(folder,entry.name);
+      if(entry.isDirectory()) await trackLandingPages(file);
+      else if(entry.name.endsWith('.html')) {
+        const html=await readFile(file,'utf8');
+        if(!html.includes('src="/partner-referral.js"')) await writeFile(file,html.replace(/<head([^>]*)>/i,'<head$1><script src="/partner-referral.js"></script>'));
+      }
+    }
+  }
+  await trackLandingPages(directory);
   console.log(`Prepared ${count} resource pages with HTML navigation, breadcrumbs and social previews; public homepage pre-rendered.`);
 }
 

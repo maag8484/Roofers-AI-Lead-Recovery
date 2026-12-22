@@ -1,0 +1,32 @@
+// All auth users below exist solely in an in-memory PostgreSQL instance.
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
+import {referralCode,signupReferralMetadata} from '../../src/lib/partnerReferral.js';
+const {PGlite}=await import(process.argv[2]?pathToFileURL(process.argv[2]).href:'@electric-sql/pglite');
+const db=new PGlite();
+await db.exec(`create role anon;create role authenticated;create role service_role bypassrls;
+create schema auth;create table auth.users(id uuid primary key,email text,created_at timestamptz default now(),raw_user_meta_data jsonb,raw_app_meta_data jsonb default '{}');
+create table public.profiles(id uuid);grant usage on schema public to anon,authenticated,service_role;`);
+const uid='00000000-0000-4000-8000-000000000001',moxie='00000000-0000-4000-8000-000000000002',bad='00000000-0000-4000-8000-000000000003';
+await db.exec(await readFile('supabase/migrations/20261222162156_partner_referrals.sql','utf8'));
+const items=new Map(),storage={getItem:k=>items.get(k),setItem:(k,v)=>items.set(k,v)};
+referralCode({search:'?ref=older_partner'},storage);
+referralCode({search:'?ref=aireceptionists'},storage);
+// This is the same metadata function used by SignupPage's signUp call.
+const signup=signupReferralMetadata({search:''},storage);
+assert.equal(signup.partner_ref,'aireceptionists');
+await db.query('insert into auth.users(id,raw_user_meta_data) values ($1,$2)',[uid,signup]);
+let user=(await db.query('select * from auth.users where id=$1',[uid])).rows[0];
+assert.equal(user.raw_app_meta_data.roof_partner_ref.code,'aireceptionists');
+assert.equal(user.raw_app_meta_data.roof_partner_ref.source,'signup');
+await db.query("update auth.users set raw_user_meta_data='{"+'"partner_ref":"poacher"'+"}' where id=$1",[uid]);
+user=(await db.query('select * from auth.users where id=$1',[uid])).rows[0];
+assert.equal(user.raw_app_meta_data.roof_partner_ref.code,'aireceptionists');
+await db.query('insert into auth.users(id,raw_user_meta_data) values ($1,$2),($3,$4)',[moxie,{signup_app:'studymoxie',partner_ref:'aireceptionists'},bad,{signup_app:'roof_ai',partner_ref:'<script>'}]);
+assert.equal((await db.query("select count(*)::int as n from auth.users where raw_app_meta_data ? 'roof_partner_ref'")).rows[0].n,1);
+await db.exec('set role anon');await assert.rejects(db.exec('select * from public.roof_referral_partners'),/permission denied/);
+await db.exec('reset role;set role authenticated');await assert.rejects(db.exec("update public.roof_referral_partners set commission_bps=9999"),/permission denied/);
+await db.exec('reset role;set role service_role');
+assert.equal((await db.query("select commission_bps from public.roof_referral_partners where code='aireceptionists'")).rows[0].commission_bps,3000);
+await db.close();console.log('PASS: signup metadata, last partner wins, protected attribution survives later metadata edits, unrelated apps/invalid refs excluded, 30% registry and reporting permissions. Offline only.');

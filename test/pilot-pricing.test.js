@@ -154,3 +154,12 @@ test('Stripe coupon IDs are resolved on both supported API response shapes',asyn
   const f=fixture();f.stripe.promotionCodes.retrieve=async()=>({active:true,livemode:false,coupon:'coupon_offline',restrictions:{first_time_transaction:true}});
   assert.equal((await catalog(f.stripe,false,f.env)).available,true);
 });
+
+test('protected signup partner ref persists on card setup and paid subscription metadata',async()=>{
+ const f=fixture();f.state.user.app_metadata.roof_partner_ref={code:'aireceptionists'};f.state.user.user_metadata={partner_ref:'changed'};
+ assert.equal((await f.card(post(start(FOUNDING_TERMS)))).status,200);
+ assert.equal(f.calls.checkouts[0].p.metadata.partner_ref,'aireceptionists');assert.equal(f.calls.checkouts[0].p.setup_intent_data.metadata.partner_ref,'aireceptionists');
+ assert.equal((await f.bill(post({reservation_id:'offline_reservation'},true))).status,200);
+ assert.equal(f.calls.subscriptions[0].p.metadata.partner_ref,'aireceptionists');
+ assert.equal(f.state.user.app_metadata.roof_partner_ref.code,'aireceptionists');
+});

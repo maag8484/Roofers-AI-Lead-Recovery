@@ -22,6 +22,7 @@ export const ADMIN_NAV = [
   { to: "/admin/scraped-leads", label: "Scraped Leads", icon: Database },
   { to: "/admin/audit-requests", label: "Audit Requests", icon: ClipboardCheck },
   { to: "/admin/audit", label: "Audit Logs", icon: ShieldCheck },
+  { to: "/admin/partner-statements", label: "Partner Statements", icon: Users },
   { to: "/admin/billing", label: "Billing", icon: CreditCard },
   { to: "/admin/settings", label: "System Settings", icon: Settings },
 ];

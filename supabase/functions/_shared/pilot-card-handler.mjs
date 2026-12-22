@@ -1,3 +1,4 @@
+import {serverPartnerRef} from './partner-attribution.mjs';
 import {founderContext, ownedSetup} from './founding-card-setup.mjs';
 import {offerFor, authorizedOffer, catalog, quoteFromRow, supportedTerms} from './pilot-pricing.mjs';
 
@@ -77,7 +78,7 @@ export function createPilotCardHandler({db,stripe,live,env,getUser,handleOptions
       }
       const quote=quoteFromRow(row);
       if(quote.terms!==input.terms)return json({error:'quote_changed',quote},409);
-      const metadata={terms:quote.terms,user_id:user.id,reservation:ctx.reservation,
+      const metadata={...serverPartnerRef(user),terms:quote.terms,user_id:user.id,reservation:ctx.reservation,
         consent_text:quote.consentText,consent_request:input.request_id,rate_plan:quote.plan,monthly_cents:String(quote.monthlyCents)};
       const session=await stripe.checkout.sessions.create({
         mode:'setup',currency:'usd',customer:ctx.customer,client_reference_id:user.id,metadata,
