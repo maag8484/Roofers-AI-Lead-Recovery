@@ -1,6 +1,13 @@
 {
   "routes": [
     {
+      "src": "/apply/?",
+      "status": 308,
+      "headers": {
+        "Location": "/resources/roofing-missed-call-scorecard/#call-review"
+      }
+    },
+    {
       "src": "/audit/?",
       "status": 308,
       "headers": {

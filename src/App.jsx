@@ -36,10 +36,14 @@ const AdminSettingsPage = lazy(() => import("@/pages/admin/SettingsPage"));
 // Legacy CTA links can navigate through React without a server request.
 // Use a full navigation so these aliases also reach the static resource pages.
 function MarketingRedirect({ to }) {
+  const { search } = useLocation();
+  const target = new URL(to, "https://www.roofaileadrecovery.com");
+  target.search = search;
+  const destination = target.pathname + target.search + target.hash;
   useEffect(() => {
-    window.location.replace(to);
-  }, [to]);
-  return <main className="mx-auto max-w-3xl p-8"><p>Opening the requested page. <a className="underline" href={to}>Continue</a>.</p></main>;
+    window.location.replace(destination);
+  }, [destination]);
+  return <main className="mx-auto max-w-3xl p-8"><p>Opening the requested page. <a className="underline" href={destination}>Continue</a>.</p></main>;
 }
 
 function RouteBoundary({ children }) {
@@ -63,6 +67,7 @@ export default function App() {
         {/* Public marketing + legal. HomeV2Page is the live landing page; the
           previous one stays reachable at /home-v1 for comparison/rollback. */}
       <Route path="/" element={<HomeV2Page />} />
+      <Route path="/apply" element={<MarketingRedirect to="/resources/roofing-missed-call-scorecard/#call-review" />} />
       <Route path="/audit" element={<MarketingRedirect to="/resources/roofing-missed-call-scorecard/#call-review" />} />
       <Route path="/demo" element={<MarketingRedirect to="/roofing-missed-call-demo/" />} />
       <Route path="/home-v1" element={<LandingPage />} />
