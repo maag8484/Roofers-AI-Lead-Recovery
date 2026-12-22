@@ -1,0 +1,46 @@
+// Offline PostgreSQL verification. Run with an installed @electric-sql/pglite,
+// or pass its dist/index.js path. Never points at a live Supabase database.
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
+const {PGlite}=await import(process.argv[2]?pathToFileURL(process.argv[2]).href:'@electric-sql/pglite');
+const db=new PGlite();
+await db.exec(`create role anon; create role authenticated; create role service_role bypassrls;
+create schema auth;
+create table auth.users (id uuid primary key,raw_app_meta_data jsonb not null default '{}');
+create function auth.uid() returns uuid language sql as 'select null::uuid';
+create table public.roofing_companies (id uuid primary key,user_id uuid,is_live boolean,details_submitted boolean);
+grant usage on schema public to anon,authenticated,service_role;`);
+await db.exec(await readFile('supabase/migrations/0024_founder_activation_and_cancel.up.sql','utf8'));
+await db.exec(await readFile('supabase/migrations/20261222150440_pilot_rate_reservations.sql','utf8'));
+const uuid=n=>`00000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
+for(let n=1;n<=12;n++)await db.query('insert into auth.users(id) values ($1)',[uuid(n)]);
+const founding='pilot-14d-40calls-199-card-v4',standard='pilot-14d-40calls-299-card-v1';
+await db.exec('set role service_role');
+const capacity=async redeemed=>(await db.query('select public.roof_pilot_founder_capacity($1) as remaining',[redeemed])).rows[0].remaining;
+assert.equal(await capacity(9),1);assert.equal(await capacity(10),0);
+const reserve=async(n,redeemed,terms)=>(await db.query('select * from public.reserve_roof_pilot_quote($1,$2,$3,$4,$5)',[uuid(n),`cus_offline${n}`,`offline_${n}`,redeemed,terms])).rows[0];
+for(let n=1;n<=10;n++)assert.equal((await reserve(n,0,founding)).monthly_cents,19900);
+assert.equal(await capacity(0),0);
+await assert.rejects(reserve(11,0,founding),/quote_changed/);
+assert.equal((await reserve(11,10,standard)).monthly_cents,29900);
+assert.equal((await reserve(1,10,founding)).monthly_cents,19900);
+await assert.rejects(db.exec("update public.roof_pilot_quotes set monthly_cents=29900 where reservation_id='offline_1'"),/permission denied/);
+await db.exec('reset role; set role anon');
+await assert.rejects(capacity(0),/permission denied/);
+await assert.rejects(db.exec('select * from public.roof_pilot_quotes'),/permission denied/);
+await db.exec('reset role; set role authenticated');
+await assert.rejects(reserve(12,10,standard),/permission denied/);
+await assert.rejects(db.exec('select * from public.roof_pilot_quotes'),/permission denied/);
+await db.exec('reset role');
+await db.query('insert into public.roofing_companies values ($1,$2,true,true)',[uuid(111),uuid(11)]);
+await db.exec('set role service_role');
+await db.query(`insert into public.roof_founder_activations (reservation_id,user_id,company_id,customer_id,setup_session_id,live_test_receipt,activated_at,consent_version)
+ values ('offline_11',$1,$2,'cus_offline11','cs_test_offline11','offline-live-test',now(),$3)`,[uuid(11),uuid(111),standard]);
+await db.exec('reset role; truncate public.roof_pilot_quotes');
+await db.exec('set role service_role');
+assert.equal((await reserve(1,9,founding)).plan,'founding');
+await assert.rejects(reserve(2,9,founding),/quote_changed/);
+assert.equal((await reserve(2,9,standard)).plan,'standard');
+await db.close();
+console.log('PASS: actual migration, ten-slot allocation, exhausted-coupon fallback, immutable founding rate, standard activation constraint, service/anon/authenticated permissions. All records local only.');

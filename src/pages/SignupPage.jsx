@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { Eye, EyeOff, ArrowRight } from "lucide-react";
@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { FoundingDisclosure } from "@/components/onboarding/FoundingDisclosure";
 import { referralCode } from "@/lib/pilot";
+import { cardSetup } from '@/lib/cardSetup';
 import { Spinner } from "@/components/ui/spinner";
 
 // Signup is email + password ONLY. Business details are collected AFTER payment
@@ -26,6 +27,8 @@ import { Spinner } from "@/components/ui/spinner";
 // render as an error.
 export default function SignupPage() {
   const { signUp } = useAuth();
+  const [quote,setQuote] = useState(null);
+  useEffect(()=>{let active=true;cardSetup({action:'availability'}).then(data=>{if(active)setQuote(data?.quote||null);}).catch(()=>{});return()=>{active=false;};},[]);
   const [showPw, setShowPw] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   // Non-null once signup succeeded but needs email confirmation — swaps the
@@ -113,7 +116,7 @@ export default function SignupPage() {
         <div>
           <h1 className="text-2xl font-extrabold text-ink">Create your account</h1>
           <p className="mt-1 text-muted-foreground">
-            Apply for a founding pilot. Create your account and confirm your email first. We’ll confirm eligibility and your quoted rate before you reserve a place.
+            Apply for a free pilot. Create your account and confirm your email first. We’ll confirm eligibility and your quoted rate before you reserve a place.
           </p>
         </div>
 
@@ -176,8 +179,8 @@ export default function SignupPage() {
           )}
         </div>
 
-        <FoundingDisclosure />
-        <label className="flex items-start gap-2 text-sm"><input type="checkbox" required {...register("pilot_terms", { required: true })} />I confirm I operate a roofing company with a forwardable business line, have not used a pilot before, and have read the founding offer above. This application is not authorization to bill my card.</label>
+        <FoundingDisclosure quote={quote} />
+        <label className="flex items-start gap-2 text-sm"><input type="checkbox" required {...register("pilot_terms", { required: true })} />I confirm I operate a roofing company with a forwardable business line, have not used a pilot before, and have read the pilot offer above. This application is not authorization to bill my card.</label>
         <Button type="submit" className="w-full" disabled={submitting}>
           {submitting ? (
             <Spinner className="text-white" />

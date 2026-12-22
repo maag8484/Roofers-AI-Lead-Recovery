@@ -3,7 +3,8 @@ import { hasPilotRequest } from "@/lib/pilot";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 
-const SMITH_CALENDLY = "https://calendly.com/smith-ai-client-success/account-check-in-with-tony";
+import { SMITH_ONBOARDING_URL } from "@/config/onboarding";
+import { SmithOnboardingBooking } from "@/components/onboarding/SmithOnboardingBooking";
 import { useForm, useFieldArray } from "react-hook-form";
 import {
   ArrowRight,
@@ -439,13 +440,13 @@ export default function OnboardingPage() {
             <div className="space-y-4 p-6">
               <SetupFraming />
               <a
-                href={SMITH_CALENDLY}
+                href={SMITH_ONBOARDING_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 py-3.5 text-base font-semibold text-white shadow hover:bg-brand-700 transition-colors"
               >
                 <CalendarDays className="h-5 w-5" />
-                Open Calendly to schedule
+                Book Smith.ai onboarding
               </a>
               <button
                 onClick={() => { setShowCalendly(false); navigate("/dashboard", { replace: true }); }}
@@ -468,6 +469,7 @@ export default function OnboardingPage() {
       </header>
 
       <main className="container max-w-2xl py-10">
+        <div className="mb-6"><SmithOnboardingBooking /></div>
         {hasPilotRequest(user) && <div className="mb-6 space-y-4"><SetupFraming /><PilotTerms user={user} /></div>}
         {/* Persistent payment-complete banner — reflects the real subscription,
             so it survives reloads (unlike the transient success toast). */}
