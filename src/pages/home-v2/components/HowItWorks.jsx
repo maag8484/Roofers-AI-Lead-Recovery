@@ -43,6 +43,8 @@ export function HowItWorks() {
             <SplitText text="Three steps." />{" "}
             <span className="hv2-accent hv2-grad-text">The third one is free for 14 days.</span>
           </h2>
+          <p className="mt-6 text-lg leading-relaxed text-[var(--text-dim)]">After every recovered call you get a confirmation email with the caller's details — and a calendar booking when a callback or estimate is set.</p>
+          <p className="mt-4 text-lg leading-relaxed text-[var(--text-dim)]">Prefer a text? If you want it, callers who can't be reached can get a text-back so the conversation continues instead of dying in voicemail. Your call — it's on only if you ask for it.</p>
         </div>
 
         {/* ---------- Zig-zag ---------- */}

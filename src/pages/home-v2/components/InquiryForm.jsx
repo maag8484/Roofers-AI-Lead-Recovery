@@ -43,7 +43,7 @@ export function InquiryForm() {
           {[
             ["fullName", "Name", "text", "name", 100, "Your full name"],
             ["email", "Email", "email", "email", 254, "you@company.com"],
-            ["phone", "Phone number", "tel", "tel", 30, "(555) 555-0123"],
+            ["phone", "Phone number", "tel", "tel", 30, "Your business phone number"],
           ].map(([name, label, type, autoComplete, maxLength, placeholder]) => <div key={name}>
             <label htmlFor={`inquiry-${name}`} className="mb-1.5 block text-sm font-semibold text-[var(--text)]">{label}</label>
             <input id={`inquiry-${name}`} name={name} type={type} autoComplete={autoComplete} maxLength={maxLength} placeholder={placeholder} required className="w-full rounded-xl border border-slate-400 bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500" />

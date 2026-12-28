@@ -96,7 +96,7 @@ export const WHY_ROOFERS_JOIN = [
 ];
 
 export const SMITH_AI_POINTS = [
-  { emoji: "🎯", text: "Escalation rules are agreed before activation" },
+  { emoji: "🎯", text: "You approve the qualifying questions before activation" },
   { emoji: "🧭", text: "Unsupported requests are routed to a clear next step" },
   { emoji: "📞", text: "Your team remains the primary call owner" },
 ];
@@ -119,6 +119,12 @@ export const COMPARISON_ROWS = [
 ];
 
 export const FAQS = [
+  {"q":"Can I hear what it sounds like before I sign up?","a":"The recorded roofing demo and transcript are coming soon. You’ll find both in the “Hear it yourself” section when they’re available."},
+  {"q":"Is this replacing my office staff?","a":"No. Your team answers first, exactly like today. Roof AI only catches overflow and after-hours calls that would otherwise go to voicemail — one forwarded line, nothing else changes."},
+  {"q":"Why not just buy Smith.ai or Upfirst directly?","a":"You can, and for some companies that's the right call. Roof AI is built on Smith.ai's platform, configured for roofing: your qualifying questions, staff-first overflow setup done for you, a free missed-call audit, and a 14-day pilot report from your real calls. No setup fee, no contract, cancel anytime. The full comparison is on this page — including when buying direct makes more sense."},
+  {"q":"What does the pilot actually cost me?","a":"A card authorization reserves the free 14-day pilot with $0 due and up to 40 recovered calls. The pilot starts after setup and a successful live test. Monthly billing begins unless you cancel before 14 full days from activation. You keep the report either way. The authorized rate is $199/month for the first 10 founding companies, locked for 12 months, or $299/month standard, plus applicable tax. Both include 75 recovered calls per billing month."},
+  {"q":"What happens after each recovered call?","a":"You get a confirmation email with the caller's details, and a calendar booking when a callback or estimate is set. If you want text-back for callers who can't be reached, we can turn that on too."},
+  {"q":"What if the pilot catches nothing?","a":"Your report will show zero recovered calls. Cancel before 14 full days from activation and you owe nothing. Billing begins at your authorized rate if you don’t cancel in time."},
 {"q": "How does the free pilot work?", "a": "Free missed-call audit; free 14-day trial (up to 40 recovered calls). A card authorization reserves the pilot and nothing is due at reservation; unless you cancel before the 14 full days elapse, monthly billing begins at the rate you authorized. The 14 days begin after setup and a successful live test. A trial-end report is built from the trial's real recovered calls. Earlier agreements keep their terms."},
   {
     q: "How does Roof AI Lead Recovery work?",
@@ -138,7 +144,7 @@ export const FAQS = [
   },
   {
     q: "Will this replace my receptionist?",
-    a: "No. Your team keeps answering first. Roof AI is configured only for approved overflow and after-hours situations, with escalation and follow-up rules your team controls.",
+    a: "No. Your team keeps answering first. Roof AI is configured only for approved overflow and after-hours situations, with follow-up rules your team controls.",
   },
   {
     q: "How long does setup take?",

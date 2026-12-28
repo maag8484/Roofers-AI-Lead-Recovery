@@ -1,3 +1,4 @@
+import { HearIt, SampleReport, DirectComparison } from "./components/PilotGuide";
 import { InquiryForm } from "./components/InquiryForm";
 import { AnimatePresence } from "framer-motion";
 import { Nav } from "./components/Nav";
@@ -56,12 +57,15 @@ export default function HomeV2Page() {
       <Nav />
       <main className="flex-1">
         <Hero />
+        <HearIt />
         <Problem />
         <HowItWorks />
         <CoverageModels />
         <WhoItsFor />
         <DashboardPreview />
+        <SampleReport />
         <Pricing />
+        <DirectComparison />
         <TheMath />
         <SmithAiTrust />
         <ComparisonTable />

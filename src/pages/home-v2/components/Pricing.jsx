@@ -26,6 +26,8 @@ export function Pricing() {
       </div>
       <p className="mt-8 text-[var(--text-dim)]">No setup fees · No contracts · Cancel before your first charge</p>
       <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[var(--text-dim)]">Pilot eligibility: operating roofing companies with a forwardable business line; one pilot per company. Missed-call and after-hours overflow only — your team answers first. Up to 40 recovered calls over 14 days. Apply first. A separate card authorization is required to reserve a new founding pilot. Nothing is due at reservation. The 14 days begin after setup and a successful live test. Unless you cancel before those 14 full days elapse, monthly billing begins at the rate you authorized. Earlier accepted offers keep their terms.</p>
+      <p className="mt-6 text-[var(--text-dim)]">At full use of the 75 included recovered calls, the $199/month founding rate works out to about $2.65 per recovered call before tax. The standard rate is $299/month. With fewer calls, the cost per call rises.</p>
+      <a href="/roof-ai-vs-smith-ai-and-upfirst/" className="mt-3 inline-block font-bold underline text-[var(--acid)]">Compare Roof AI with buying Smith.ai or Upfirst directly</a>
       <div className="mt-8"><CtaButton>Get My Free Missed-Call Audit</CtaButton></div>
     </div>
   </section>;

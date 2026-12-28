@@ -44,8 +44,7 @@ export function SmithAiTrust() {
               </h3>
               <p className="mt-6 max-w-xl text-[17px] leading-[1.75] text-[var(--text-dim)]">
                 Before activation, your team defines service area, urgency language, exclusions,
-                escalation and the exact callback or booking path. A human remains responsible
-                for promises and outcomes the configured workflow cannot verify.
+                and the exact callback or booking path. Your team decides what the assistant can promise.
               </p>
             </Reveal>
 

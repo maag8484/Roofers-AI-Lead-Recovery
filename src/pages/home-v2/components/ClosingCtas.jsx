@@ -110,8 +110,9 @@ export function FinalCta() {
           </p>
         </Reveal>
         <Reveal delay={0.33}>
-          <div className="mt-10 flex justify-center">
+          <div className="mt-10 flex flex-col items-center">
             <CtaButton variant="glass">Get My Free Missed-Call Audit</CtaButton>
+            <a className="mt-4 block text-sm font-bold text-white underline" href="#hear-it-yourself">Hear it yourself — audio coming soon</a>
           </div>
         </Reveal>
         <Reveal delay={0.4}>
